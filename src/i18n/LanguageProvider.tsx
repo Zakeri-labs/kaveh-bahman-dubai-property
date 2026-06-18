@@ -4,9 +4,8 @@ import { ar } from "./dictionaries/ar";
 import { fa } from "./dictionaries/fa";
 
 export type Lang = "en" | "ar" | "fa";
-type Dict = typeof en;
 
-const DICTS: Record<Lang, Dict> = { en, ar, fa };
+const DICTS: Record<Lang, unknown> = { en, ar, fa };
 
 interface LanguageContextValue {
   lang: Lang;
