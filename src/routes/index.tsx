@@ -1,29 +1,59 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/home/Hero";
+import { TrustMarquee } from "@/components/home/TrustMarquee";
+import { InvestmentPathways } from "@/components/home/InvestmentPathways";
+import { FeaturedOpportunities } from "@/components/home/FeaturedOpportunities";
+import { AdvisorAuthority } from "@/components/home/AdvisorAuthority";
+import { Testimonials } from "@/components/home/Testimonials";
+import { LeadCapture } from "@/components/home/LeadCapture";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Kaveh Bahman | Persian-Speaking Dubai Real Estate Advisor" },
+      {
+        name: "description",
+        content:
+          "Persian-speaking Dubai property advisor for luxury apartments, villas, off-plan projects, and flexible payment plans. 14Y contract expertise · MBA Finance.",
+      },
+      { property: "og:title", content: "Kaveh Bahman | Dubai Real Estate Advisor" },
+      {
+        property: "og:description",
+        content:
+          "Dubai property guidance for Persian-speaking buyers — off-plan, luxury, and flexible payment plans.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "RealEstateAgent",
+          name: "Kaveh Bahman | Dubai Real Estate",
+          areaServed: "Dubai, United Arab Emirates",
+          knowsLanguage: ["en", "fa", "ar"],
+          description:
+            "Persian-speaking Dubai real estate advisor specializing in off-plan, luxury, and flexible payment plan property.",
+        }),
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <TrustMarquee />
+      <InvestmentPathways />
+      <FeaturedOpportunities />
+      <AdvisorAuthority />
+      <Testimonials />
+      <LeadCapture />
+    </>
   );
 }
