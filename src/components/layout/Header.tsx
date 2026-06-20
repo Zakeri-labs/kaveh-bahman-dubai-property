@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 import logo from "@/assets/logo-kb.png";
 
 export function Header() {
@@ -52,9 +53,7 @@ export function Header() {
             </span>
             {/* Mobile name */}
             <span className="flex flex-col leading-tight md:hidden">
-              <span className="font-serif text-sm font-semibold text-white">
-                {t("brand.name")}
-              </span>
+              <span className="font-serif text-sm font-semibold text-white">{t("brand.name")}</span>
               <span className="text-[10px] text-primary/90">{t("brand.tagline")}</span>
             </span>
           </Link>
@@ -77,7 +76,7 @@ export function Header() {
               <LanguageSwitcher tone="dark" />
             </div>
             <a
-              href="https://wa.me/971500000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-gold transition hover:brightness-105 md:inline-flex"
@@ -135,7 +134,7 @@ export function Header() {
           <div className="mt-auto space-y-4 border-t border-white/10 px-6 py-6">
             <LanguageSwitcher tone="dark" />
             <a
-              href="https://wa.me/971500000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground"

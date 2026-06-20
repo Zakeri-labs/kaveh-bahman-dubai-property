@@ -3,14 +3,22 @@ import { useT } from "@/i18n/LanguageProvider";
 import portrait from "@/assets/about-portrait.jpg";
 import { Check, MessageCircle } from "lucide-react";
 import { SectionReveal } from "@/components/ui/SectionReveal";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Kaveh Bahman — Dubai Real Estate Advisor" },
-      { name: "description", content: "Persian-speaking Dubai property advisor — 14Y contract expertise, MBA Finance, multilingual advisory." },
+      {
+        name: "description",
+        content:
+          "Persian-speaking Dubai property advisor — 14Y contract expertise, MBA Finance, multilingual advisory.",
+      },
       { property: "og:title", content: "About Kaveh Bahman" },
-      { property: "og:description", content: "Finance-trained, multilingual Dubai real estate advisor." },
+      {
+        property: "og:description",
+        content: "Finance-trained, multilingual Dubai real estate advisor.",
+      },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -45,7 +53,9 @@ function AboutPage() {
             </div>
           </SectionReveal>
           <SectionReveal delay={0.1} className="lg:col-span-7">
-            <p className="font-serif text-xl leading-relaxed text-foreground/85">{t("about.bio1")}</p>
+            <p className="font-serif text-xl leading-relaxed text-foreground/85">
+              {t("about.bio1")}
+            </p>
             <p className="mt-5 text-base leading-relaxed text-foreground/70">{t("about.bio2")}</p>
 
             <div className="mt-8">
@@ -54,7 +64,10 @@ function AboutPage() {
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {["Persian / فارسی", "English", "العربية"].map((l) => (
-                  <span key={l} className="rounded-full border border-border bg-card px-4 py-1.5 text-xs">
+                  <span
+                    key={l}
+                    className="rounded-full border border-border bg-card px-4 py-1.5 text-xs"
+                  >
                     {l}
                   </span>
                 ))}
@@ -65,12 +78,14 @@ function AboutPage() {
               <div>
                 <h2 className="font-serif text-xl text-foreground">{t("about.philosophyTitle")}</h2>
                 <ul className="mt-4 space-y-3 text-sm text-foreground/75">
-                  {[t("about.philosophy1"), t("about.philosophy2"), t("about.philosophy3")].map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
+                  {[t("about.philosophy1"), t("about.philosophy2"), t("about.philosophy3")].map(
+                    (p) => (
+                      <li key={p} className="flex gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span>{p}</span>
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
               <div>
@@ -87,7 +102,7 @@ function AboutPage() {
             </div>
 
             <a
-              href="https://wa.me/971500000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold"

@@ -4,12 +4,17 @@ import { Instagram, MessageCircle, Send } from "lucide-react";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { useState } from "react";
 import { toast } from "sonner";
+import { INSTAGRAM_KB_HANDLE, INSTAGRAM_KB_URL, WHATSAPP_URL } from "@/lib/contact-links";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Kaveh Bahman Dubai Real Estate" },
-      { name: "description", content: "Reach out to Kaveh Bahman for a private Dubai property consultation on WhatsApp or via short form." },
+      {
+        name: "description",
+        content:
+          "Reach out to Kaveh Bahman for a private Dubai property consultation on WhatsApp or via short form.",
+      },
       { property: "og:title", content: "Contact Kaveh Bahman" },
       { property: "og:description", content: "Private Dubai property consultations on WhatsApp." },
       { property: "og:url", content: "/contact" },
@@ -50,7 +55,7 @@ function ContactPage() {
 
           <div className="mt-10 space-y-4">
             <a
-              href="https://wa.me/971500000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 rounded-2xl bg-charcoal p-5 text-white transition hover:bg-charcoal-soft"
@@ -64,7 +69,7 @@ function ContactPage() {
               </div>
             </a>
             <a
-              href="https://instagram.com"
+              href={INSTAGRAM_KB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-primary"
@@ -74,25 +79,37 @@ function ContactPage() {
               </span>
               <div>
                 <p className="font-semibold text-foreground">{t("contact.instagram")}</p>
-                <p className="text-xs text-foreground/60">@kavehbahman</p>
+                <p className="text-xs text-foreground/60">{INSTAGRAM_KB_HANDLE}</p>
               </div>
             </a>
           </div>
         </SectionReveal>
 
         <SectionReveal delay={0.1}>
-          <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-elegant md:p-8">
+          <form
+            onSubmit={onSubmit}
+            className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-elegant md:p-8"
+          >
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-foreground/75">{t("contact.name")}</label>
+              <label className="mb-1.5 block text-xs font-medium text-foreground/75">
+                {t("contact.name")}
+              </label>
               <input className={inputCls} placeholder={t("contact.namePh")} required />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-foreground/75">{t("contact.whatsapp")}</label>
+              <label className="mb-1.5 block text-xs font-medium text-foreground/75">
+                {t("contact.whatsapp")}
+              </label>
               <input className={inputCls} placeholder={t("contact.whatsappPh")} required />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-foreground/75">{t("contact.message")}</label>
-              <textarea className={`${inputCls} min-h-[130px] resize-none`} placeholder={t("contact.messagePh")} />
+              <label className="mb-1.5 block text-xs font-medium text-foreground/75">
+                {t("contact.message")}
+              </label>
+              <textarea
+                className={`${inputCls} min-h-[130px] resize-none`}
+                placeholder={t("contact.messagePh")}
+              />
             </div>
             <button
               type="submit"

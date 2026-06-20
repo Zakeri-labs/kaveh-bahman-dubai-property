@@ -1,6 +1,7 @@
 import { Star, Quote, MessageCircle } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { SectionReveal } from "@/components/ui/SectionReveal";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 
 export function Testimonials() {
   const { t } = useT();
@@ -39,7 +40,7 @@ export function Testimonials() {
         </div>
         <SectionReveal className="mt-10 flex justify-center">
           <a
-            href="https://wa.me/971500000000"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold hover:brightness-105"

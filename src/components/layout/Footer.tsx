@@ -1,6 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Linkedin, Youtube, Facebook, MessageCircle, Send } from "lucide-react";
+import { Instagram, MessageCircle } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
+import {
+  INSTAGRAM_CHICHOUSE_HANDLE,
+  INSTAGRAM_CHICHOUSE_URL,
+  INSTAGRAM_KB_HANDLE,
+  INSTAGRAM_KB_URL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from "@/lib/contact-links";
 import logo from "@/assets/logo-kb.png";
 import portrait from "@/assets/about-portrait.jpg";
 
@@ -19,12 +27,8 @@ export function Footer() {
               <p className="text-xs text-primary">{t("brand.line")}</p>
             </div>
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-            {t("footer.desc")}
-          </p>
-          <p className="mt-4 max-w-sm text-sm italic text-primary/90">
-            “{t("brand.slogan")}”
-          </p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">{t("footer.desc")}</p>
+          <p className="mt-4 max-w-sm text-sm italic text-primary/90">“{t("brand.slogan")}”</p>
         </div>
 
         <div className="lg:col-span-2">
@@ -32,11 +36,31 @@ export function Footer() {
             {t("footer.quickLinks")}
           </h4>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/" className="hover:text-primary">{t("footer.investmentPaths")}</Link></li>
-            <li><Link to="/services" className="hover:text-primary">{t("footer.projects")}</Link></li>
-            <li><Link to="/about" className="hover:text-primary">{t("nav.about")}</Link></li>
-            <li><Link to="/services" className="hover:text-primary">{t("footer.process")}</Link></li>
-            <li><Link to="/contact" className="hover:text-primary">{t("nav.contact")}</Link></li>
+            <li>
+              <Link to="/" className="hover:text-primary">
+                {t("footer.investmentPaths")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/services" className="hover:text-primary">
+                {t("footer.projects")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-primary">
+                {t("nav.about")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/services" className="hover:text-primary">
+                {t("footer.process")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-primary">
+                {t("nav.contact")}
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -60,7 +84,7 @@ export function Footer() {
           </h4>
           <p className="text-sm text-white/65">{t("footer.connectDesc")}</p>
           <a
-            href="https://wa.me/971500000000"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-gold"
@@ -71,19 +95,32 @@ export function Footer() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {[
-              { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-              { icon: MessageCircle, href: "https://wa.me/971500000000", label: "WhatsApp" },
-              { icon: Send, href: "https://t.me/", label: "Telegram" },
-              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
-              { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-            ].map(({ icon: Icon, href, label }) => (
+              {
+                icon: Instagram,
+                href: INSTAGRAM_KB_URL,
+                label: "Instagram",
+                value: INSTAGRAM_KB_HANDLE,
+              },
+              {
+                icon: Instagram,
+                href: INSTAGRAM_CHICHOUSE_URL,
+                label: "Instagram",
+                value: INSTAGRAM_CHICHOUSE_HANDLE,
+              },
+              {
+                icon: MessageCircle,
+                href: WHATSAPP_URL,
+                label: "WhatsApp",
+                value: WHATSAPP_DISPLAY,
+              },
+            ].map(({ icon: Icon, href, label, value }) => (
               <a
-                key={label}
+                key={value}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={label}
+                aria-label={`${label} ${value}`}
+                title={value}
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-primary hover:text-primary"
               >
                 <Icon className="h-4 w-4" />

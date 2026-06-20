@@ -1,6 +1,8 @@
 import { MessageCircle, ArrowRight } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 import heroImg from "@/assets/hero-dubai.jpg";
+import heroMobileImg from "@/assets/hero-duba-mobile.jpg";
 import { ShieldCheck, GraduationCap, Users, Building2 } from "lucide-react";
 
 export function Hero() {
@@ -10,9 +12,16 @@ export function Hero() {
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <img
+          src={heroMobileImg}
+          alt="Dubai real estate advisor portrait"
+          className="h-full w-full object-cover md:hidden"
+          style={{ transform: dir === "rtl" ? "scaleX(-1)" : undefined }}
+          fetchPriority="high"
+        />
+        <img
           src={heroImg}
           alt="Dubai skyline at sunset"
-          className="h-full w-full object-cover"
+          className="hidden h-full w-full object-cover md:block"
           style={{ transform: dir === "rtl" ? "scaleX(-1)" : undefined }}
           fetchPriority="high"
         />
@@ -25,11 +34,20 @@ export function Hero() {
                 : "linear-gradient(90deg, rgba(15,18,28,0.92) 0%, rgba(15,18,28,0.65) 45%, rgba(15,18,28,0.15) 100%)",
           }}
         />
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            background:
+              dir === "rtl"
+                ? "linear-gradient(270deg, rgba(15,18,28,0.86) 0%, rgba(15,18,28,0.72) 32%, rgba(15,18,28,0.18) 58%, rgba(15,18,28,0) 100%)"
+                : "linear-gradient(90deg, rgba(15,18,28,0.86) 0%, rgba(15,18,28,0.72) 32%, rgba(15,18,28,0.18) 58%, rgba(15,18,28,0) 100%)",
+          }}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-charcoal/40" />
       </div>
 
-      <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-4 pt-28 pb-16 md:px-8 md:pt-32">
-        <div className="max-w-2xl text-start">
+      <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-start px-4 pt-32 pb-16 md:justify-center md:px-8 md:pt-32">
+        <div className="max-w-[13.5rem] text-start sm:max-w-[16rem] md:max-w-2xl">
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
             {t("hero.eyebrow")}
           </p>
@@ -38,13 +56,13 @@ export function Hero() {
             <br />
             <span className="gradient-gold-text">{t("hero.title2")}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-6 max-w-[12.5rem] text-base leading-relaxed text-white/80 sm:max-w-[14rem] md:max-w-xl md:text-lg">
             {t("hero.sub")}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="https://wa.me/971500000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold transition hover:brightness-105"

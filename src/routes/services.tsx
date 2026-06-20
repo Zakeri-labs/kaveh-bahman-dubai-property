@@ -1,15 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useT } from "@/i18n/LanguageProvider";
-import { Building, Home, Scale, LineChart, FileText, ArrowRight, MessageCircle } from "lucide-react";
+import {
+  Building,
+  Home,
+  Scale,
+  LineChart,
+  FileText,
+  ArrowRight,
+  MessageCircle,
+} from "lucide-react";
 import { SectionReveal } from "@/components/ui/SectionReveal";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Services — Kaveh Bahman Dubai Real Estate" },
-      { name: "description", content: "Off-plan advisory, ready property sourcing, payment plan comparison, investment consultation, and Dubai project catalogs." },
+      {
+        name: "description",
+        content:
+          "Off-plan advisory, ready property sourcing, payment plan comparison, investment consultation, and Dubai project catalogs.",
+      },
       { property: "og:title", content: "Dubai Real Estate Services" },
-      { property: "og:description", content: "Focused Dubai property advisory for buyers seeking clarity and long-term value." },
+      {
+        property: "og:description",
+        content: "Focused Dubai property advisory for buyers seeking clarity and long-term value.",
+      },
       { property: "og:url", content: "/services" },
     ],
     links: [{ rel: "canonical", href: "/services" }],
@@ -33,7 +49,9 @@ function ServicesPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
             {t("nav.services")}
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-foreground md:text-6xl">{t("services.title")}</h1>
+          <h1 className="mt-2 font-serif text-4xl text-foreground md:text-6xl">
+            {t("services.title")}
+          </h1>
           <p className="mt-4 max-w-2xl text-base text-foreground/65">{t("services.sub")}</p>
         </SectionReveal>
 
@@ -46,7 +64,11 @@ function ServicesPage() {
                 </span>
                 <h3 className="mt-5 font-serif text-xl text-foreground">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/65">{s.desc}</p>
-                <a href="/contact" className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-foreground/80" style={{ color: "var(--gold)" }}>
+                <a
+                  href="/contact"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-foreground/80"
+                  style={{ color: "var(--gold)" }}
+                >
                   {t("nav.contact")}
                   <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                 </a>
@@ -57,7 +79,7 @@ function ServicesPage() {
 
         <SectionReveal className="mt-14 flex justify-center">
           <a
-            href="https://wa.me/971500000000"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold"

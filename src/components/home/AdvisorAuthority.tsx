@@ -1,6 +1,7 @@
 import { ShieldCheck, GraduationCap, MessageSquare, Handshake, MessageCircle } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { SectionReveal } from "@/components/ui/SectionReveal";
+import { WHATSAPP_URL } from "@/lib/contact-links";
 import portrait from "@/assets/advisor-portrait.jpg";
 
 export function AdvisorAuthority() {
@@ -50,7 +51,7 @@ export function AdvisorAuthority() {
             ))}
           </div>
           <a
-            href="https://wa.me/971500000000"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold hover:brightness-105"
